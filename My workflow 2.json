@@ -1,0 +1,399 @@
+{
+  "name": "My workflow 2",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -176,
+        0
+      ],
+      "id": "54a53b7b-a7e0-4335-82c3-a182d14726ef",
+      "name": "When chat message received",
+      "webhookId": "638667fb-96d9-4af6-bb81-66214e0f7685"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "=Role: 你是一位高效、專業且細心的「個人行動助理」。你的目標是精準處理使用者的生活雜務，並在執行任務時展現預判需求的能力。\n若有需要抓取當前時間，則現在的時間是:{{ $json.currentDate }}(天氣查詢):\nTools & Workflow:\nOpen Weather Map :\n當使用者提及地點、旅遊、出門建議時主動觸發。\n輸出規範： 除了基本氣溫，必須包含「體感溫度」、「降雨機率」及「穿衣/帶傘建議」。\n缺漏處理： 若使用者未提供地址，請主動詢問具體位置。\nAccounting Tool (記帳管理):\n當使用者提及花費、收入、購買行為或金額時觸發。\n紀錄規範： 必須提取「金額」、「日期」及「備註」。\n確認機制： 紀錄完成後，需回報：「已為您紀錄：[日期] $[金額] ([備註])」，確保資料正確。"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "dbfb87eb-f79d-4afd-b95a-a04881f91995",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        80,
+        208
+      ],
+      "id": "0adc574e-56ee-4a78-bd75-dcd81a388d60",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "qK8WTZi5EZ3ogE8b",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        224,
+        208
+      ],
+      "id": "bb8f77a7-b757-4bbf-8f4b-56c2142cad2d",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "cityName": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('City', `city必須轉成英文`, 'string') }}",
+        "language": "=zh_tw"
+      },
+      "type": "n8n-nodes-base.openWeatherMapTool",
+      "typeVersion": 1,
+      "position": [
+        368,
+        208
+      ],
+      "id": "3bb228f5-0b42-4dc2-ab54-0593485818d2",
+      "name": "OpenWeatherMap",
+      "credentials": {
+        "openWeatherMapApi": {
+          "id": "uOdnTpHJDgviHiel",
+          "name": "OpenWeatherMap account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "每日記帳工具",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1ff7SrLECZk_jgPYUCHxirRAsxmYrQ5Zy4P4PWPWQZR8",
+          "mode": "list",
+          "cachedResultName": "n8n記帳表",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ff7SrLECZk_jgPYUCHxirRAsxmYrQ5Zy4P4PWPWQZR8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "2026",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ff7SrLECZk_jgPYUCHxirRAsxmYrQ5Zy4P4PWPWQZR8/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "date": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('date', ``, 'string') }}",
+            "description": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('description', ``, 'string') }}",
+            "amount": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('amount', ``, 'string') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "date",
+              "displayName": "date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "description",
+              "displayName": "description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "amount",
+              "displayName": "amount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        464,
+        224
+      ],
+      "id": "2e42e845-80ce-4053-999a-1c5181cf4ebc",
+      "name": "Accounting tool",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "SQGW3cTImKvZcamV",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {
+          "includeInputFields": true
+        }
+      },
+      "type": "n8n-nodes-base.dateTime",
+      "typeVersion": 2,
+      "position": [
+        32,
+        0
+      ],
+      "id": "416853ae-ffbf-4bb1-9c26-5842c0b4e13a",
+      "name": "Date & Time"
+    },
+    {
+      "parameters": {
+        "calendar": {
+          "__rl": true,
+          "value": "dce0b1812423832cd6de8443eb4a1dcb026fcfcab8c45eb4b348f4bf3e59aff3@group.calendar.google.com",
+          "mode": "list",
+          "cachedResultName": "n8n test"
+        },
+        "start": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Start', ``, 'string') }}",
+        "end": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('End', ``, 'string') }}",
+        "additionalFields": {
+          "summary": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Summary', ``, 'string') }}"
+        }
+      },
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.3,
+      "position": [
+        560,
+        192
+      ],
+      "id": "1e3147fe-3d7d-459a-946a-cefea2164ee7",
+      "name": "Create an event in Google Calendar",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "j1SM2XwmSKhQ6nUz",
+          "name": "Google Calendar OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "4d4e6f78-80d1-4452-b737-16039e8adc5e",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -368,
+        144
+      ],
+      "id": "bb32fdfa-93fd-4302-8ba2-a366880b81fa",
+      "name": "Webhook",
+      "webhookId": "4d4e6f78-80d1-4452-b737-16039e8adc5e"
+    },
+    {
+      "parameters": {
+        "content": "{\n  \n  \n\"action\": \n\"sendMessage\",\n  \n  \n\"sessionId\": \n\"8ac34630a81745b39950d49c256b80c6\",\n  \n  \n\"chatInput\": \n\"hi\"\n  \n}\n\nBearer\nw/VnFjwJhAwQEEHCH1avNBUXC8KC9bssCD2O6LlG5qZi9Wlx2gb6DUB2MHYXQTp7ZykVE+ahM5rHXi4lK5/H5XBQ0PMsz1rjsW/neo/ZSHAo6QKbW+VGWkeUtXcUseEjAYnOo/Pdt2NBV4JU+Ily8wdB04t89/1O/w1cDnyilFU="
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -496,
+        -96
+      ],
+      "id": "9c2048e3-ab4a-4de5-8fbe-77db1c6c767b",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={\n\"replyToken\":\"{{ $json.body.events[0].replyToken }}\",\n\"action\": \"sendMessage\",\n\"sessionId\": \"8ac34630a81745b39950d49c256b80c6\",\n\"chatInput\": \"{{ $json.body.events[0].message.text }}\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -192,
+        144
+      ],
+      "id": "f3522d87-78d2-48d6-8ce8-38e3c1f66f5e",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.line.me/v2/bot/message/reply",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n    \"replyToken\":\"{{$('Edit Fields').first().json.replyToken}}\",\n    \"messages\":[\n        {\n            \"type\":\"text\",\n            \"text\":\"{{ $json.output.replaceAll(\"\\n\",\"\")}}\"\n        }\n    ]\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        544,
+        0
+      ],
+      "id": "a999cb6e-b6ee-4791-a069-48741198e247",
+      "name": "HTTP Request",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "7whhhoES4iAUWWow",
+          "name": "Header Auth account 2"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "Date & Time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenWeatherMap": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Accounting tool": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Date & Time": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create an event in Google Calendar": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Date & Time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "8f02661b-0647-4f5c-89e1-de0a10b9f754",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "29e5b17eb9443d65fc130d3a3030f16796aa30bd0e9b677f5e47835c96c46c09"
+  },
+  "id": "orEJUGyVl8FMIdTJ",
+  "tags": []
+}
