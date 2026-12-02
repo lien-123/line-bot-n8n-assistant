@@ -44,7 +44,7 @@
       "name": "Google Gemini Chat Model",
       "credentials": {
         "googlePalmApi": {
-          "id": "qK8WTZi5EZ3ogE8b",
+          "id": "",
           "name": "Google Gemini(PaLM) Api account"
         }
       }
@@ -75,7 +75,7 @@
       "name": "OpenWeatherMap",
       "credentials": {
         "openWeatherMapApi": {
-          "id": "uOdnTpHJDgviHiel",
+          "id": "",
           "name": "OpenWeatherMap account"
         }
       }
@@ -87,17 +87,14 @@
         "operation": "append",
         "documentId": {
           "__rl": true,
-          "value": "1ff7SrLECZk_jgPYUCHxirRAsxmYrQ5Zy4P4PWPWQZR8",
-          "mode": "list",
-          "cachedResultName": "n8n記帳表",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ff7SrLECZk_jgPYUCHxirRAsxmYrQ5Zy4P4PWPWQZR8/edit?usp=drivesdk"
+          "value": "<GOOGLE_SHEET_ID>",
+          "mode": "id"
         },
         "sheetName": {
           "__rl": true,
           "value": "gid=0",
           "mode": "list",
-          "cachedResultName": "2026",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ff7SrLECZk_jgPYUCHxirRAsxmYrQ5Zy4P4PWPWQZR8/edit#gid=0"
+          "cachedResultName": "記帳表"
         },
         "columns": {
           "mappingMode": "defineBelow",
@@ -151,7 +148,7 @@
       "name": "Accounting tool",
       "credentials": {
         "googleSheetsOAuth2Api": {
-          "id": "SQGW3cTImKvZcamV",
+          "id": "",
           "name": "Google Sheets account"
         }
       }
@@ -175,9 +172,8 @@
       "parameters": {
         "calendar": {
           "__rl": true,
-          "value": "dce0b1812423832cd6de8443eb4a1dcb026fcfcab8c45eb4b348f4bf3e59aff3@group.calendar.google.com",
-          "mode": "list",
-          "cachedResultName": "n8n test"
+          "value": "<GOOGLE_CALENDAR_ID>",
+          "mode": "id"
         },
         "start": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Start', ``, 'string') }}",
         "end": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('End', ``, 'string') }}",
@@ -195,7 +191,7 @@
       "name": "Create an event in Google Calendar",
       "credentials": {
         "googleCalendarOAuth2Api": {
-          "id": "j1SM2XwmSKhQ6nUz",
+          "id": "",
           "name": "Google Calendar OAuth2 API"
         }
       }
@@ -203,7 +199,7 @@
     {
       "parameters": {
         "httpMethod": "POST",
-        "path": "4d4e6f78-80d1-4452-b737-16039e8adc5e",
+        "path": "line-webhook",
         "options": {}
       },
       "type": "n8n-nodes-base.webhook",
@@ -213,12 +209,11 @@
         144
       ],
       "id": "bb32fdfa-93fd-4302-8ba2-a366880b81fa",
-      "name": "Webhook",
-      "webhookId": "4d4e6f78-80d1-4452-b737-16039e8adc5e"
+      "name": "Webhook"
     },
     {
       "parameters": {
-        "content": "{\n  \n  \n\"action\": \n\"sendMessage\",\n  \n  \n\"sessionId\": \n\"8ac34630a81745b39950d49c256b80c6\",\n  \n  \n\"chatInput\": \n\"hi\"\n  \n}\n\nBearer\nw/VnFjwJhAwQEEHCH1avNBUXC8KC9bssCD2O6LlG5qZi9Wlx2gb6DUB2MHYXQTp7ZykVE+ahM5rHXi4lK5/H5XBQ0PMsz1rjsW/neo/ZSHAo6QKbW+VGWkeUtXcUseEjAYnOo/Pdt2NBV4JU+Ily8wdB04t89/1O/w1cDnyilFU="
+        "content": "## LINE Webhook 測試範例\n```json\n{\n  \"action\": \"sendMessage\",\n  \"sessionId\": \"<SESSION_ID>\",\n  \"chatInput\": \"hi\"\n}\n```\nLINE Channel Access Token 請設定在 n8n 的 Header Auth 憑證中（Authorization: Bearer <TOKEN>），不要寫在流程裡。"
       },
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
@@ -232,7 +227,7 @@
     {
       "parameters": {
         "mode": "raw",
-        "jsonOutput": "={\n\"replyToken\":\"{{ $json.body.events[0].replyToken }}\",\n\"action\": \"sendMessage\",\n\"sessionId\": \"8ac34630a81745b39950d49c256b80c6\",\n\"chatInput\": \"{{ $json.body.events[0].message.text }}\"\n}",
+        "jsonOutput": "={\n\"replyToken\":\"{{ $json.body.events[0].replyToken }}\",\n\"action\": \"sendMessage\",\n\"sessionId\": \"{{ $json.body.events[0].source.userId }}\",\n\"chatInput\": \"{{ $json.body.events[0].message.text }}\"\n}",
         "options": {}
       },
       "type": "n8n-nodes-base.set",
@@ -265,7 +260,7 @@
       "name": "HTTP Request",
       "credentials": {
         "httpHeaderAuth": {
-          "id": "7whhhoES4iAUWWow",
+          "id": "",
           "name": "Header Auth account 2"
         }
       }
@@ -389,11 +384,5 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "8f02661b-0647-4f5c-89e1-de0a10b9f754",
-  "meta": {
-    "templateCredsSetupCompleted": true,
-    "instanceId": "29e5b17eb9443d65fc130d3a3030f16796aa30bd0e9b677f5e47835c96c46c09"
-  },
-  "id": "orEJUGyVl8FMIdTJ",
   "tags": []
 }
